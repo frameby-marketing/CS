@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CX 통합</title><meta name="theme-color" content="#12151c">
+<!doctype html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CX 통합</title><meta name="theme-color" content="#111113">
 <script>(function(){try{var v=localStorage.getItem("theme");if(v!=="light"&&v!=="dark")v=localStorage.getItem("fb-hub-theme");document.documentElement.setAttribute("data-theme",v==="light"?"light":"dark")}catch(e){}})();</script>
 <style>
 :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e8eaed;--sub:#9aa1ac;--accent:#4c8dff;--accent2:#8b7bf0;--good:#3ecf8e;--bad:#ff5c6c;--warn:#ffb648;--teal:#20b58b;--track:#262b36;--grid:#242832;--soft:rgba(76,141,255,.10);--tipbg:#0b0d12}
@@ -215,13 +215,217 @@ h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
 .seed-group .post{grid-template-columns:minmax(0,1fr) auto}
 .seed-group .post small{display:block;margin:4px 0 0}
 .seed-group.seed-unavailable>summary,.seed-group .pill.bad{color:var(--bad)}
+
+/* Shared appearance for both themes */
+:root {
+  color-scheme: dark;
+  --bg: #111113;
+  --card: #1c1c1e;
+  --line: #353538;
+  --text: #f5f5f7;
+  --sub: #aeaeb2;
+  --accent: #68b1ff;
+  --accent2: #b5a4ff;
+  --good: #63d68c;
+  --bad: #ff818a;
+  --warn: #ffd078;
+  --teal: #62d9c4;
+  --track: #303033;
+  --grid: #2b2b2e;
+  --soft: #233246;
+  --tipbg: #101012;
+  --selection: #49494e;
+  --surface-shadow: 0 2px 10px rgb(0 0 0 / 16%);
+  --selection-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  --backdrop: rgb(0 0 0 / 64%);
+  --radius-card: 20px;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --card: #fff;
+  --line: #dedee3;
+  --text: #1d1d1f;
+  --sub: #606067;
+  --accent: #0066cc;
+  --accent2: #6244ac;
+  --good: #13743b;
+  --bad: #b52536;
+  --warn: #805500;
+  --teal: #087569;
+  --track: #ebebef;
+  --grid: #efeff2;
+  --soft: #eaf3ff;
+  --tipbg: #222226;
+  --selection: #fff;
+  --surface-shadow: 0 2px 10px rgb(29 29 31 / 4%);
+  --selection-shadow: 0 1px 3px rgb(29 29 31 / 14%);
+  --backdrop: rgb(29 29 31 / 34%);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.45;
+}
+.wrap { max-width: 1320px; padding: 36px clamp(16px, 3vw, 38px) 56px; }
+.top { align-items: center; gap: 16px; margin-bottom: 24px; }
+h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; font-weight: 730; letter-spacing: -.055em; margin-bottom: 8px; }
+.sub { font-size: 14px; }
+.actions { gap: 8px; }
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--surface-shadow);
+}
+.seg { background: var(--grid); border: 1px solid var(--line); border-radius: 12px; gap: 3px; }
+.seg button { border-radius: 8px; min-height: 34px; font-weight: 620; }
+.seg button:hover { color: var(--text); }
+.seg button.active {
+  color: var(--text);
+  background: var(--selection);
+  box-shadow: var(--selection-shadow);
+}
+.seg.theme button { min-width: 59px; }
+.btn, .status { border-radius: 10px; min-height: 40px; }
+.status { background: transparent; }
+.status.live i { box-shadow: none; }
+.pnav button, .mdl-x { width: 40px; height: 40px; background: var(--grid); border-color: transparent; }
+.pnav button:not(:disabled):hover, .mdl-x:hover, .btn:hover { background: var(--soft); color: var(--accent); }
+.plabel { min-width: 160px; }
+.plabel b, .k-v, .rk-v, .fs b, .rvd-a b { font-variant-numeric: tabular-nums; }
+.brief, .kpi, .panel, .panel.hero, .social-card, .mdl-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--surface-shadow);
+}
+.brief { padding: 18px 20px; margin-bottom: 16px; }
+.brief p { font-size: 14px; min-width: min(100%, 280px); }
+.brief .lab { display: block; margin: 0 0 4px; font-size: 12px; }
+.kpis, .row { gap: 14px; }
+.kpi { padding: 16px; }
+.k-v { font-size: clamp(24px, 3vw, 34px); font-weight: 730; letter-spacing: -.05em; }
+.k-go { color: var(--accent); }
+.k-s { border-top-style: solid; font-size: 11.5px; }
+.sec { margin: 30px 2px 12px; flex-wrap: wrap; gap: 4px 10px; }
+.sec h2 { font-size: clamp(18px, 2.3vw, 23px); font-weight: 720; letter-spacing: -.035em; }
+.panel, .panel.hero { padding: clamp(14px, 2vw, 22px); }
+.ph { flex-wrap: wrap; }
+.ph h3 { font-size: 16px; letter-spacing: -.025em; }
+.ph span { white-space: normal; }
+.pd { font-size: 12px; line-height: 1.5; }
+.rv, .fs, :is(.seed-group, .review-group) { border-radius: 14px; }
+.rv { border-left: 1px solid var(--line); }
+.rv-tag, .chips .pill.on { color: var(--accent); background: var(--soft); }
+.chips .pill.on { border-color: var(--accent); }
+.rk:first-of-type .rk-no { color: var(--text); background: var(--soft); }
+.mdl { background: var(--backdrop); backdrop-filter: blur(6px); }
+.mdl-box { max-height: min(92vh, 92dvh); box-shadow: 0 24px 72px var(--backdrop); }
+.mdl-h { min-width: 0; }
+.mdl-h h3 { overflow-wrap: anywhere; }
+.mdl-b { overscroll-behavior: contain; min-height: 0; }
+:where(button, a, summary, [role="button"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 620px) {
+  .wrap { padding-top: 22px; }
+  .top { margin-bottom: 16px; }
+  .controls { display: grid; padding: 10px; }
+  #modeSeg button { flex: 1; padding-inline: 8px; }
+  .pnav { justify-content: space-between; }
+  .plabel { min-width: 0; flex: 1; }
+  .kpis, .row.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { padding: 12px; }
+  .k-l { flex-wrap: wrap; }
+  .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg { min-width: min(220px, 100%); }
+}
+@media (max-width: 420px) {
+  .row.three { grid-template-columns: 1fr; }
+  .k-s.k-details { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .click { transition: none; }
+  .skel { animation: none; }
+}
+
+/* Monthly feed and post detail */
+.social-grid.monthly { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3px, 1vw, 12px); }
+.social-tile { position: relative; min-width: 0; border-radius: 10px; border: 1px solid var(--line); }
+.social-tile .social-cover { border-radius: inherit; }
+.social-tile img { object-fit: cover; }
+.social-tile-open { position: absolute; inset: 0; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.social-tile-open:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.social-tile .social-placeholder { padding: 6px; font-size: clamp(10px, 1.5vw, 14px); overflow-wrap: anywhere; }
+.social-tile .social-placeholder strong { font-size: inherit; margin-bottom: 2px; }
+.social-tile [data-social-retry] { position: relative; z-index: 1; }
+.social-tile time, .social-tile .media-count { position: absolute; padding: 2px 5px; border-radius: 5px; background: rgb(0 0 0 / 68%); color: #fff; font-size: clamp(9px, 1.2vw, 12px); }
+.social-tile time { left: 5px; bottom: 5px; }
+.social-tile .media-count { top: 5px; right: 5px; }
+.social-detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); }
+.social-detail .social-cover { border-radius: 12px; max-height: 62dvh; }
+.social-detail .social-body { border-top: 1px solid var(--line); }
+.social-detail .social-body p { font-size: 14px; }
+.social-detail .social-media-nav button { min-width: 40px; min-height: 36px; }
+@media (max-width: 640px) {
+  .social-detail { grid-template-columns: 1fr; }
+  .social-tile { border-radius: 5px; }
+}
+
+/* Presentation */
+#presentationCover, #presentationToolbar { display: none; }
+body.presentation-mode { overflow: hidden; margin-left: 0 !important; }
+body.presentation-mode #fb-sidebar,
+body.presentation-mode .wrap > :is(.top, .controls, .banner, .foot) { display: none !important; }
+body.presentation-mode .wrap { max-width: none; height: 100dvh; padding: 14px clamp(12px, 3vw, 48px) 106px; }
+body.presentation-mode #app { height: 100%; }
+body.presentation-mode #app > :not(.presentation-active) { display: none; }
+body.presentation-mode .presentation-active {
+  height: 100%; padding: clamp(12px, 2.5vw, 32px); overflow: auto; overscroll-behavior: contain;
+}
+body.presentation-mode #presentationCover.presentation-active { display: grid; place-items: center; text-align: center; }
+#presentationCover h2 { font-size: clamp(36px, 7vw, 88px); letter-spacing: -.055em; margin: 0 0 10px; }
+#presentationCover p { font-size: clamp(17px, 3vw, 32px); margin: 0; color: var(--sub); }
+body.presentation-mode .presentation-active .sec { margin-top: 0; }
+body.presentation-mode .presentation-active .sec h2 { font-size: clamp(24px, 3vw, 38px); }
+body.presentation-mode .presentation-active :is(.ph h3, .k-l) { font-size: clamp(15px, 1.7vw, 22px); }
+body.presentation-mode .presentation-active :is(.pd, .k-s, .rk-s, .sec span) { font-size: clamp(12px, 1.25vw, 16px); }
+body.presentation-mode .presentation-active .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.presentation-mode .presentation-active .k-v { font-size: clamp(28px, 4vw, 56px); }
+body.presentation-mode .presentation-active.is-compact { padding: 10px; }
+body.presentation-mode .is-compact :is(.panel, .brief, .kpi) { padding: 10px 12px; }
+body.presentation-mode #presentationToolbar {
+  display: grid; position: fixed; inset: auto 0 max(10px, env(safe-area-inset-bottom)); margin-inline: auto;
+  z-index: 9997; width: min(690px, calc(100% - 20px)); grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center; gap: 6px; padding: 7px; border: 1px solid var(--line);
+  border-radius: 16px; background: var(--card); box-shadow: var(--surface-shadow);
+}
+#presentationCount { color: var(--sub); font-size: 13px; font-weight: 650; text-align: center; }
+#presentationToolbar button { justify-content: center; white-space: nowrap; padding-inline: 8px; }
+#presentationToolbar button:disabled { opacity: .45; cursor: default; }
+body.presentation-mode .mdl:not([hidden]) { padding: 0; }
+body.presentation-mode .mdl-box { width: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+body.presentation-mode .mdl-box > * { width: min(100%, 1440px); margin-inline: auto; }
+body.presentation-mode .mdl-b { flex: 1; }
+@media (max-width: 600px) {
+  body.presentation-mode #presentationToolbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #presentationCount { grid-column: 1 / -1; grid-row: 1; }
+  body.presentation-mode .presentation-active .kpis { gap: 8px; }
+}
 </style></head><body><div class="wrap">
-<header class="top"><div><h1>CX 통합</h1><div class="sub">고객 반응 · 배송 품질 · SNS 씨딩을 한 장으로 · 매주 금요일 공유</div></div>
-<div class="actions"><span class="status" id="status"><i></i><span id="statusText">불러오는 중</span></span><button type="button" class="btn" id="refreshBtn">↻ 새로고침</button><div class="seg theme"><button type="button" id="themeLightBtn" title="라이트 모드">☀️</button><button type="button" id="themeDarkBtn" title="다크 모드">🌙</button></div></div></header>
-<div class="controls"><div class="seg" id="modeSeg"><button type="button" data-mode="week">주간</button><button type="button" data-mode="month">월간</button><button type="button" data-mode="year">연간 누적</button></div>
+<header class="top"><div><h1>CX 통합</h1><div class="sub">고객 반응 · 배송 품질 · SNS 씨딩</div></div>
+<div class="actions"><button type="button" class="btn" id="presentationBtn" disabled>발표모드</button><span class="status" id="status" role="status"><i></i><span id="statusText">불러오는 중</span></span><button type="button" class="btn" id="refreshBtn">↻ 새로고침</button><div class="seg theme" role="group" aria-label="화면 모드"><button type="button" id="themeLightBtn" aria-pressed="false">라이트</button><button type="button" id="themeDarkBtn" aria-pressed="false">다크</button></div></div></header>
+<div class="controls"><div class="seg" id="modeSeg" role="group" aria-label="집계 기간"><button type="button" data-mode="week">주간</button><button type="button" data-mode="month">월간</button><button type="button" data-mode="year">연간 누적</button></div>
 <div class="pnav"><button type="button" id="prevBtn" aria-label="이전 기간">‹</button><div class="plabel"><b id="pLabel">—</b><small id="pSub"></small></div><button type="button" id="nextBtn" aria-label="다음 기간">›</button></div></div>
 <div class="banner" id="banner"></div>
 <div id="app"><div class="kpis"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+<div id="presentationToolbar" role="group" aria-label="발표 모드 조작">
+  <button type="button" class="btn" id="presentationPrev">← 이전</button>
+  <div id="presentationCount" aria-live="polite"></div>
+  <button type="button" class="btn" id="presentationNext">다음 →</button>
+  <button type="button" class="btn" id="presentationFullscreen">전체화면</button>
+  <button type="button" class="btn" id="presentationExit">종료</button>
+</div>
 <div class="mdl" id="mdl" hidden><div class="mdl-box" role="dialog" aria-modal="true" aria-labelledby="mdlT"><div class="mdl-h"><h3 id="mdlT"></h3><button type="button" class="mdl-x" id="mdlX" aria-label="닫기">✕</button></div><div class="mdl-b" id="mdlB"></div></div></div>
 <div class="foot">주간 = 오늘 기준 7일 전 ~ 어제 · 비교는 직전 기간의 같은 일수 기준 · 배송 사고율 = (누락+오배송+분실/파손) ÷ 출고 · 카드와 순위를 누르면 상세가 열립니다 · 10분마다 자동 갱신<br><a href="https://docs.google.com/spreadsheets/d/1XA6e37oPd0ER8W4o-HM5OIkoETvh3xhugESKKOmWlf8/edit" target="_blank" rel="noopener">고객 시트 ↗</a> · <a href="https://docs.google.com/spreadsheets/d/1sRKkaT6xPqsuZ_9fVupcwP-bGWTai4VITCgJNJucTxM/edit" target="_blank" rel="noopener">배송 시트 ↗</a> · <a href="https://docs.google.com/spreadsheets/d/1LRc3ip_ak_zuba6RnvQO6U1TkCZV3ctTnFWFPoknPEs/edit" target="_blank" rel="noopener">출고원장 시트 ↗</a></div>
 </div>
@@ -540,16 +744,62 @@ document.addEventListener('error',event=>{
 },true);
 const SOCIAL_FIRST='2026-10-10';
 function socialRange(){const anchor=(socialAnchor||TODAY)<SOCIAL_FIRST?SOCIAL_FIRST:(socialAnchor||TODAY);if(socialMode==='month')return periodOf('month',anchor);const dt=toD(anchor),start=addDays(anchor,-((dt.getDay()+6)%7));return{start,end:addDays(start,6)}}
-function socialSlots(range){const by={};(D.social||[]).filter(x=>x.d>=SOCIAL_FIRST&&inR(x.d,range)).forEach(x=>(by[x.d]=by[x.d]||[]).push(x));for(let d=range.start<SOCIAL_FIRST?SOCIAL_FIRST:range.start;d<=range.end;d=addDays(d,1))if([2,4,6].includes(toD(d).getDay())&&!by[d])by[d]=[{id:'empty-'+d,d,cat:'',sub:'',text:'',media:[]}];return Object.keys(by).sort().flatMap(d=>by[d])}
-function socialCard(x){const has=!!(x.cat||x.sub||x.text||x.media.length),status=!has?'미정':x.d>TODAY?'게시 예정':x.d===TODAY?'오늘 게시 예정':'게시 완료';
-const media=x.media.length?'<img loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer" src="'+esc(x.media[0])+'" alt="'+esc(x.sub||'콘텐츠 미리보기')+'"><div class="social-placeholder" hidden>이미지를 불러올 수 없습니다.<br>원본 주소와 공유 설정을 확인해 주세요.</div>':'<div class="social-placeholder"><strong>'+esc(x.sub||(has?'콘텐츠 준비 중':'미정'))+'</strong>'+(x.imageErrors?'시트 이미지 일부를 읽지 못했습니다.':has?'등록된 이미지가 없습니다.':'화 · 목 · 토 정기 게시 일정')+'</div>';
-return '<article class="social-card"><div class="social-user"><span class="social-avatar">FB</span><b>FRAMEBY</b><span style="margin-left:auto">'+mdw(x.d)+'</span></div><div class="social-cover" data-social-cover="'+esc(x.id)+'">'+media+'</div>'+(x.media.length>1?'<div class="social-media-nav"><button type="button" data-slide="-1" data-social-id="'+x.id+'" aria-label="이전 이미지">‹</button><span id="social-count-'+x.id+'">1 / '+x.media.length+'</span><button type="button" data-slide="1" data-social-id="'+x.id+'" aria-label="다음 이미지">›</button></div>':'')+'<div class="social-body"><span class="social-status '+(x.d>=TODAY?'future':'')+'">'+status+'</span><h3>'+esc(x.sub||x.cat||'게시 내용 미정')+'</h3>'+(x.cat?'<small>'+esc(x.cat)+'</small>':'')+(x.text?'<p>'+esc(x.text)+'</p>':'<p class="social-note">내용이 아직 등록되지 않았습니다.</p>')+'</div></article>'}
+function socialSlots(range){
+  const rowsByDate=new Map();
+  const replacementDates=new Set();
+  // Match across week and month boundaries, including Saturday → Monday.
+  const replacementOffset={0:1,1:2,3:1,5:1};
+  for(const post of D.social||[]){
+    if(post.d<SOCIAL_FIRST||!hasSocialContent(post))continue;
+    const offset=replacementOffset[toD(post.d).getDay()];
+    if(offset&&post.d<=TODAY)replacementDates.add(addDays(post.d,-offset));
+    if(!inR(post.d,range))continue;
+    if(!rowsByDate.has(post.d))rowsByDate.set(post.d,[]);
+    rowsByDate.get(post.d).push(post);
+  }
+  for(let d=range.start<SOCIAL_FIRST?SOCIAL_FIRST:range.start;d<=range.end;d=addDays(d,1)){
+    if(![2,4,6].includes(toD(d).getDay())||rowsByDate.has(d)||replacementDates.has(d))continue;
+    rowsByDate.set(d,[{id:'empty-'+d,d,cat:'',sub:'',text:'',media:[]}]);
+  }
+  return [...rowsByDate.keys()].sort().flatMap(d=>rowsByDate.get(d));
+}
+function hasSocialContent(x){return !!(x.cat||x.sub||x.text||x.media.length)}
+function socialCover(x,index=0){
+  const has=hasSocialContent(x);
+  const media=x.media.length
+    ? '<img loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer" src="'+esc(x.media[index])+'" alt="'+esc(x.sub||'콘텐츠 미리보기')+'"><div class="social-placeholder" hidden></div>'
+    : '<div class="social-placeholder"><strong>'+esc(x.sub||(has?'콘텐츠 준비 중':'미정'))+'</strong>'+(x.imageErrors?'시트 이미지 일부를 읽지 못했습니다.':has?'등록된 이미지가 없습니다.':'화 · 목 · 토 정기 게시 일정')+'</div>';
+  return '<div class="social-cover" data-social-cover="'+esc(x.id)+'" data-index="'+index+'">'+media+'</div>';
+}
+function socialMedia(x,index=0){
+  return socialCover(x,index)+(x.media.length>1
+    ? '<div class="social-media-nav"><button type="button" data-slide="-1" aria-label="이전 이미지">‹</button><span data-social-count aria-live="polite">'+(index+1)+' / '+x.media.length+'</span><button type="button" data-slide="1" aria-label="다음 이미지">›</button></div>'
+    : '');
+}
+function socialUser(x){
+  return '<div class="social-user"><span class="social-avatar" aria-hidden="true">FB</span><b>FRAMEBY</b><time datetime="'+x.d+'" style="margin-left:auto">'+mdw(x.d)+'</time></div>';
+}
+function socialBody(x){
+  const status=!hasSocialContent(x)?'미정':x.d>TODAY?'게시 예정':x.d===TODAY?'오늘 게시 예정':'게시 완료';
+  return '<div class="social-body"><span class="social-status '+(x.d>=TODAY?'future':'')+'">'+status+'</span><h3>'+esc(x.sub||x.cat||'게시 내용 미정')+'</h3>'+(x.cat?'<small>'+esc(x.cat)+'</small>':'')+(x.text?'<p>'+esc(x.text)+'</p>':'<p class="social-note">내용이 아직 등록되지 않았습니다.</p>')+'</div>';
+}
+function socialCard(x){
+  return '<article class="social-card" data-social-view>'+socialUser(x)+socialMedia(x)+socialBody(x)+'</article>';
+}
+function socialTile(x){
+  return '<article class="social-tile">'+socialCover(x)+'<button type="button" class="social-tile-open" data-open="socialPost" data-arg="'+esc(x.id)+'" aria-haspopup="dialog" aria-label="'+esc(mdw(x.d)+' '+(x.sub||x.cat||'게시물')+' 상세보기')+'"><time datetime="'+x.d+'">'+md(x.d)+'</time>'+(x.media.length>1?'<span class="media-count" aria-hidden="true">'+x.media.length+'장</span>':'')+'</button></article>';
+}
+function socialFeed(rows){
+  if(socialMode==='week')return '<div class="social-grid">'+rows.map(socialCard).join('')+'</div>';
+  const posts=rows.filter(hasSocialContent).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+  return posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>':'<p class="empty">선택한 달에 등록된 게시물이 없습니다.</p>';
+}
 function socialSection(){if(D.socialAvailable===false)return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2></div><div class="panel"><p class="social-note">SNS 관리 시트를 불러오지 못했습니다. 게시 일정 미정 여부를 확인할 수 없습니다. 시트 연결과 공유 설정을 확인해 주세요.</p></div>';const r=socialRange(),rows=socialSlots(r),next=socialSlots({start:addDays(TODAY,1),end:addDays(TODAY,14)}).slice(0,3),recorded=rows.filter(x=>x.cat||x.sub||x.text||x.media.length).length;
-return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+'<div class="social-grid">'+rows.map(socialCard).join('')+'</div><h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
+return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'" aria-pressed="'+(socialMode==='week')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'" aria-pressed="'+(socialMode==='month')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+socialFeed(rows)+'<h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
 }
 
 /* ---------- 팝업 내용 ---------- */
-let CTX=null,M=null,selectedCamp='',socialMode='week',socialAnchor='';
+let CTX=null,M=null,selectedCamp='',socialMode='month',socialAnchor='';
 const sec=(t,r,body)=>'<div class="m-sec"><div class="m-h"><b>'+t+'</b>'+(r?'<span>'+r+'</span>':'')+'</div>'+body+'</div>';
 const mtabs=(list,cur)=>'<div class="seg m-tabs">'+list.map(([k,l])=>'<button type="button" data-tab="'+k+'" class="'+(k===cur?'active':'')+'">'+l+'</button>').join('')+'</div>';
 /* 선택한 기간이 속한 해의 1월 ~ 선택한 달 (연간 누적은 마지막 기록 달까지) */
@@ -678,6 +928,10 @@ const MODALS={
   post(){const x=CTX.posts[+M.arg];if(!x)return{t:'게시물',s:'',h:EMPTY('게시물을 찾을 수 없습니다.')};
     return{t:x.acc,s:'팔로워 '+fmt(x.fol)+(x.pd?' · '+md(x.pd)+' 게시':''),img:true,h:'<div class="ig"><iframe src="https://www.instagram.com/'+igPath(x.url)+'/embed/" title="'+esc(x.acc)+' 인스타그램 게시물" scrolling="no" loading="lazy"></iframe></div><div class="ig-f"><span>시트 기록 · ♥ <b>'+fmt(x.likes)+'</b> · 💬 <b>'+fmt(x.cmts)+'</b></span><a href="'+esc(x.url)+'" target="_blank" rel="noopener">인스타그램에서 열기 ↗</a></div>'}}
 };
+MODALS.socialPost=()=>{
+  const x=M.post;
+  return {t:'공식 인스타그램 게시물',h:'<article class="social-detail" data-social-view><div>'+socialMedia(x,M.imageIndex)+'</div><div>'+socialUser(x)+socialBody(x)+'</div></article>'};
+};
 function drawM(){if(!M||!CTX)return;const r=MODALS[M.type]();$('mdlT').innerHTML=esc(r.t)+(r.s?'<small>'+esc(r.s)+'</small>':'');$('mdlB').innerHTML=r.h;$('mdl').classList.toggle('img',!!r.img)}
 
 /* ---------- 메인 렌더 ---------- */
@@ -695,7 +949,11 @@ function render(){
   else{$('pLabel').textContent=p.start.slice(0,4)+'년 누적';$('pSub').textContent=partial?'1/1 – '+md(LAST)+' 누적':'연간 합계'}
   $('nextBtn').disabled=mode==='week'?p.end>=addDays(TODAY,-1):shift(mode,p,1).start>LAST;
   $('prevBtn').disabled=shift(mode,p,-1).end<(FIRST.any||'0');
-  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  document.querySelectorAll('#modeSeg button').forEach(b=>{
+    const active=b.dataset.mode===mode;
+    b.classList.toggle('active',active);
+    b.setAttribute('aria-pressed',String(active));
+  });
 
   const c=metrics(cur),v=metrics(prev),cd=k=>covered(k,prev);
   const cmpVoice=cd('inquiry'),cmpOrders=cd('orders');
@@ -768,21 +1026,29 @@ function render(){
   if(overdue.length)pills.push('<span class="pill warn">씨딩 게시 지연 '+overdue.length+'명</span>');
   if(!pills.length)pills.push('<span class="pill">긴급 확인 항목 없음</span>');
 
-  $('app').innerHTML='<div class="brief"><p><span class="lab">'+(mode==='week'?'이번 주 요약':mode==='month'?'이번 달 요약':'올해 누적 요약')+'</span>'+brief+'</p><div class="pills">'+pills.join('')+'</div></div>'
-   +'<div class="kpis">'+tiles+'</div>'
-   +'<div class="sec"><h2>이번 '+unit+' 꼭 볼 3가지</h2><span>'+(cmpVoice||cmpOrders?'오른쪽 작은 숫자는 '+prevName+' 대비 증감':'')+'</span></div>'
+  const slideScroll=$('app').querySelector('.presentation-active')?.scrollTop||0;
+  $('app').innerHTML='<section id="presentationCover" data-presentation-slide="표지"><div><h2>CX 통합 보고</h2><p id="presentationPeriod"></p></div></section>'
+   +'<section data-presentation-slide="핵심 지표"><div class="brief"><p><span class="lab">'+(mode==='week'?'이번 주 요약':mode==='month'?'이번 달 요약':'올해 누적 요약')+'</span>'+brief+'</p><div class="pills">'+pills.join('')+'</div></div>'
+   +'<div class="kpis">'+tiles+'</div></section>'
+   +'<section data-presentation-slide="꼭 볼 3가지"><div class="sec"><h2>이번 '+unit+' 꼭 볼 3가지</h2><span>'+(cmpVoice||cmpOrders?'오른쪽 작은 숫자는 '+prevName+' 대비 증감':'')+'</span></div>'
    +'<div class="row three">'
    +panel('hero','var(--bad)','고객이 가장 많이 말한 문의','총 '+tot+'건','게시판 문의·채팅상담·전화상담의 카테고리를 통합했습니다. 카테고리를 누르면 제품별 비중이 나옵니다.',issues)
    +panel('hero','var(--warn)','재입고 요청 TOP 5','총 '+rtot+'건','재고가 없어 놓치고 있는 수요입니다.',restock)
    +panel('hero','var(--accent)','많이 나간 제품 TOP 5',fmt(otot)+'개','주문 원장 출고 수량 · 옵션 합산',sales)
-   +'</div>'
-   +'<div class="sec"><h2>고객의 목소리</h2><span>선택 기간 리뷰 · 시트 J열 긍정/부정/자동완성 · K열 카테고리</span></div>'
+   +'</div></section>'
+   +'<section data-presentation-slide="고객의 목소리"><div class="sec"><h2>고객의 목소리</h2><span>선택 기간 리뷰 · 시트 J열 긍정/부정/자동완성 · K열 카테고리</span></div>'
    +'<div class="row two">'+panel('click','var(--accent)','리뷰 긍정 · 부정 · 자동완성','총 '+c.rv.length+'건','전체 리뷰 중 긍정·부정·자동완성 비중입니다. 시트 J열 기준이며, 기존 미분류 및 미기재 항목은 자동완성으로 표시합니다. 카드를 누르면 긍정·부정 리뷰를 볼 수 있습니다.',reviewBreakdown(c.rv,'sentiment'),' data-open="sentiment" role="button" tabindex="0" aria-haspopup="dialog" aria-label="긍정·부정 리뷰 보기"')
-   +panel('','var(--teal)','제품별 리뷰','총 '+c.rv.length+'건','제품을 누르면 해당 제품의 긍정·부정·자동완성 비율과 리뷰를 확인합니다.',reviewBreakdown(c.rv,'product'))+'</div>'
-   +'<div class="sec"><h2>운영 · 마케팅 현황</h2></div>'
-   +'<div class="row">'+panel('','var(--teal)','SNS 씨딩','시트 기록 기준','섭외부터 게시까지 진행 상황입니다. 좋아요·댓글은 시트 입력값이며, 계정을 누르면 실제 게시물을 확인합니다.',seedHtml)+'</div>'+socialSection();
+   +panel('','var(--teal)','제품별 리뷰','총 '+c.rv.length+'건','제품을 누르면 해당 제품의 긍정·부정·자동완성 비율과 리뷰를 확인합니다.',reviewBreakdown(c.rv,'product'))+'</div></section>'
+   +'<section data-presentation-slide="SNS 씨딩"><div class="sec"><h2>운영 · 마케팅 현황</h2></div>'
+   +'<div class="row">'+panel('','var(--teal)','SNS 씨딩','시트 기록 기준','섭외부터 게시까지 진행 상황입니다. 좋아요·댓글은 시트 입력값이며, 계정을 누르면 실제 게시물을 확인합니다.',seedHtml)+'</div></section>'
+   +'<section data-presentation-slide="공식 인스타그램 게시 일정">'+socialSection()+'</section>';
   CTX={mode,p,cur,c,partial,unit,y:cur.end.slice(0,4),pl:mode==='month'?(+p.start.slice(5,7))+'월':mode==='week'?md(p.start)+'–'+md(p.end):p.start.slice(0,4)+'년',prod,tally,oo,og,names,posts,rs,rtags,rcol,highs};
-  if(M)drawM();
+  if(M&&M.type!=='socialPost')drawM();
+  $('presentationBtn').disabled=false;
+  if(presentationActive()){
+    showPresentationSlide(presentationIndex,true);
+    $('app').querySelector('.presentation-active').scrollTop=slideScroll;
+  }
 }
 
 /* ---------- 불러오기 / 상태 ---------- */
@@ -813,10 +1079,31 @@ $('refreshBtn').onclick=load;
 
 /* ---------- 팝업 열고 닫기 ---------- */
 let lastFocus=null;
-function openM(type,arg,tab){if(!CTX||!MODALS[type])return;lastFocus=document.activeElement;M={type,arg,tab};drawM();$('mdl').hidden=false;document.body.style.overflow='hidden';$('mdlX').focus()}
+function openM(type,arg,tab){if(!CTX||!MODALS[type])return;lastFocus=document.activeElement;M={type,arg,tab};if(type==='socialPost'){M.post=D.social.find(x=>String(x.id)===arg);if(!M.post){M=null;return}M.imageIndex=0}drawM();$('mdl').hidden=false;document.body.style.overflow='hidden';$('mdlX').focus()}
 function closeM(){M=null;$('mdl').hidden=true;$('mdlB').innerHTML='';document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
 document.addEventListener('click',e=>{
   if(e.target.closest('a'))return;
+  const retry=e.target.closest('[data-social-retry]');
+  if(retry){
+    const img=retry.closest('.social-cover').querySelector('img');
+    socialImageRefresh=null;
+    img.dataset.retried='';
+    socialImageFailed(img);
+    return;
+  }
+  const slide=e.target.closest('[data-slide]');
+  if(slide){
+    const view=slide.closest('[data-social-view]');
+    const cover=view.querySelector('[data-social-cover]');
+    const x=M?.type==='socialPost'?M.post:D.social.find(post=>String(post.id)===cover.dataset.socialCover);
+    if(!x?.media.length)return;
+    const index=(Number(cover.dataset.index)+Number(slide.dataset.slide)+x.media.length)%x.media.length;
+    cover.dataset.index=index;
+    if(M?.type==='socialPost')M.imageIndex=index;
+    setSocialImage(cover.querySelector('img'),x.media[index]);
+    view.querySelector('[data-social-count]').textContent=(index+1)+' / '+x.media.length;
+    return;
+  }
   const mdl=$('mdl');
   if(mdl.contains(e.target)){
     if(e.target===mdl||e.target.closest('#mdlX')){closeM();return}
@@ -841,20 +1128,105 @@ document.addEventListener('click',e=>{
   const sm=e.target.closest('[data-social-mode]');if(sm){socialMode=sm.dataset.socialMode;render();return}
   const st=e.target.closest('[data-social-step]');if(st){const r=socialRange(),n=+st.dataset.socialStep;socialAnchor=socialMode==='week'?addDays(r.start,7*n):shift('month',r,n).start;render();return}
   if(e.target.closest('[data-social-today]')){socialAnchor=TODAY;render();return}
-  const retry=e.target.closest('[data-social-retry]');if(retry){const img=retry.closest('.social-cover').querySelector('img');socialImageRefresh=null;img.dataset.retried='';socialImageFailed(img);return}
-  const slide=e.target.closest('[data-slide]');if(slide){const x=(D.social||[]).find(x=>String(x.id)===slide.dataset.socialId);if(!x||!x.media.length)return;const cover=document.querySelector('[data-social-cover="'+x.id+'"]'),i=((+(cover.dataset.index||0))+(+slide.dataset.slide)+x.media.length)%x.media.length;cover.dataset.index=i;const img=cover.querySelector('img');setSocialImage(img,x.media[i]);$('social-count-'+x.id).textContent=(i+1)+' / '+x.media.length;return}
   const t=e.target.closest('[data-open]');if(t)openM(t.dataset.open,t.dataset.arg,t.dataset.tab);
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&M){closeM();return}
+  if(e.key==='Escape'&&M){e.preventDefault();closeM();return}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"][data-open],[role="button"][data-pick],[role="button"][data-f],[role="button"][data-review-product-open],[role="button"][data-issue-product],[role="button"][data-product-sentiment]')){e.preventDefault();e.target.click()}
+});
+
+
+/* ---------- 발표 모드 ---------- */
+let presentationIndex=-1,presentationFitFrame,ownsFullscreen=false;
+const presentationActive=()=>document.body.classList.contains('presentation-mode');
+const presentationSlides=()=>[...$('app').querySelectorAll(':scope > [data-presentation-slide]')];
+
+function queuePresentationFit(){
+  cancelAnimationFrame(presentationFitFrame);
+  if(!presentationActive())return;
+  presentationFitFrame=requestAnimationFrame(()=>{
+    const slide=$('app').querySelector('.presentation-active');
+    if(!slide||slide.id==='presentationCover')return;
+    const scrollTop=slide.scrollTop;
+    slide.classList.remove('is-compact');
+    slide.classList.toggle('is-compact',slide.scrollHeight>slide.clientHeight+2);
+    slide.scrollTop=scrollTop;
+  });
+}
+function showPresentationSlide(index,keepScroll=false){
+  const slides=presentationSlides();
+  if(index>=slides.length){exitPresentation();return}
+  presentationIndex=Math.max(0,index);
+  const slide=slides[presentationIndex];
+  slides.forEach(el=>el.classList.toggle('presentation-active',el===slide));
+  if(!keepScroll)slide.scrollTop=0;
+  $('presentationPeriod').textContent=$('pLabel').textContent;
+  $('presentationCount').textContent=(presentationIndex+1)+' / '+slides.length+' · '+slide.dataset.presentationSlide;
+  $('presentationPrev').disabled=presentationIndex===0;
+  $('presentationNext').textContent=presentationIndex===slides.length-1?'발표 종료':'다음 →';
+  queuePresentationFit();
+}
+async function togglePresentationFullscreen(){
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();ownsFullscreen=false}
+    else if(document.documentElement.requestFullscreen){
+      await document.documentElement.requestFullscreen();
+      ownsFullscreen=presentationActive();
+      if(!ownsFullscreen&&document.fullscreenElement)await document.exitFullscreen();
+    }
+  }catch(e){/* 임베드 환경에서도 발표 모드를 계속 사용할 수 있습니다. */}
+}
+function enterPresentation(){
+  if(!CTX||presentationActive())return;
+  document.body.classList.add('presentation-mode');
+  showPresentationSlide(0);
+  $('presentationNext').focus();
+  if(!document.fullscreenElement)togglePresentationFullscreen();
+}
+function exitPresentation(){
+  document.body.classList.remove('presentation-mode');
+  for(const slide of presentationSlides())slide.classList.remove('presentation-active','is-compact');
+  presentationIndex=-1;
+  if(ownsFullscreen&&document.fullscreenElement)togglePresentationFullscreen();
+  $('presentationBtn').focus();
+}
+$('presentationBtn').onclick=enterPresentation;
+$('presentationPrev').onclick=()=>showPresentationSlide(presentationIndex-1);
+$('presentationNext').onclick=()=>showPresentationSlide(presentationIndex+1);
+$('presentationFullscreen').onclick=togglePresentationFullscreen;
+$('presentationExit').onclick=exitPresentation;
+document.addEventListener('fullscreenchange',()=>{
+  $('presentationFullscreen').textContent=document.fullscreenElement?'화면 복원':'전체화면';
+  queuePresentationFit();
+});
+window.addEventListener('resize',queuePresentationFit);
+document.addEventListener('keydown',e=>{
+  if(!presentationActive()||e.defaultPrevented||M||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+  if(e.key==='Escape'&&!document.fullscreenElement){exitPresentation();return}
+  const delta={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];
+  if(!delta)return;
+  e.preventDefault();
+  const slide=$('app').querySelector('.presentation-active');
+  if(e.key.startsWith('Page')&&slide&&(delta>0?slide.scrollTop+slide.clientHeight<slide.scrollHeight-2:slide.scrollTop>0)){
+    slide.scrollTop+=delta*Math.floor(slide.clientHeight*.85);
+    return;
+  }
+  showPresentationSlide(presentationIndex+delta);
 });
 
 setInterval(()=>{if(!document.hidden)load()},10*60*1000);
 window.__fbCXSetTab=function(){window.scrollTo({top:0,behavior:'smooth'})};
 
 /* ---------- 테마 ---------- */
-function syncTheme(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';$('themeLightBtn').classList.toggle('active',t==='light');$('themeDarkBtn').classList.toggle('active',t==='dark');document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f5f6f8':'#12151c'}
+function syncTheme(){
+  const light=document.documentElement.dataset.theme==='light';
+  [['themeLightBtn',light],['themeDarkBtn',!light]].forEach(([id,active])=>{
+    const button=$(id);
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+  document.querySelector('meta[name="theme-color"]').content=light?'#f5f5f7':'#111113';
+}
 function setTheme(v){document.documentElement.setAttribute('data-theme',v);try{localStorage.setItem('theme',v)}catch(e){}syncTheme()}
 $('themeLightBtn').onclick=()=>setTheme('light');$('themeDarkBtn').onclick=()=>setTheme('dark');
 new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});syncTheme();
