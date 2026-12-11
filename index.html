@@ -412,6 +412,25 @@ body.presentation-mode .mdl-b { flex: 1; }
   #presentationCount { grid-column: 1 / -1; grid-row: 1; }
   body.presentation-mode .presentation-active .kpis { gap: 8px; }
 }
+
+/* Larger distribution charts in the shipment and support dialogs. */
+.mdl .pie-large {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(220px, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+}
+.mdl .pie-large svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.mdl .pie-large .lg { min-width: 0; }
+@media (max-width: 680px) {
+  .mdl .pie-large { grid-template-columns: minmax(0, 1fr); }
+  .mdl .pie-large svg { width: min(100%, 400px); margin-inline: auto; }
+}
 </style></head><body><div class="wrap">
 <header class="top"><div><h1>CX 통합</h1><div class="sub">고객 반응 · 배송 품질 · SNS 씨딩</div></div>
 <div class="actions"><button type="button" class="btn" id="presentationBtn" disabled>발표모드</button><span class="status" id="status" role="status"><i></i><span id="statusText">불러오는 중</span></span><button type="button" class="btn" id="refreshBtn">↻ 새로고침</button><div class="seg theme" role="group" aria-label="화면 모드"><button type="button" id="themeLightBtn" aria-pressed="false">라이트</button><button type="button" id="themeDarkBtn" aria-pressed="false">다크</button></div></div></header>
@@ -674,7 +693,7 @@ function pie(entries,o){
   s+='<text x="'+C+'" y="'+(C-2)+'" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">'+fmt(tot)+'</text><text x="'+C+'" y="'+(C+16)+'" text-anchor="middle" font-size="11" fill="var(--sub)">'+esc(o.center||('총 '+unit))+'</text>';
   const row=(k,n,c,pk)=>'<div class="lg-r'+(pk?' click'+(k===o.sel?' on':'')+'" '+PA+'="'+esc(k)+'" role="button" tabindex="0':'')+'"><i style="background:'+c+'"></i><span title="'+esc(k)+'">'+esc(k)+'</span><b>'+fmt(n)+unit+'</b><em>'+(n/tot*100).toFixed(1)+'%</em></div>';
   const lg=segs.filter(g=>!g.other).map(g=>row(g.k,g.n,g.c,o.pick)).join('')+(o.pick?rest.map(e=>row(e[0],e[1],'var(--sub)',true)).join(''):restN?row('기타 '+rest.length+'개',restN,'var(--sub)',false):'');
-  return'<div class="pie"><svg viewBox="'+(o.segmentLabels?'-55 -20 290 230':'0 0 180 180')+'" role="img" aria-label="'+esc(o.label||'비중 원형그래프')+'">'+s+'</svg><div class="lg">'+lg+'</div></div>';
+  return'<div class="pie'+(o.large?' pie-large':'')+'"><svg viewBox="'+(o.segmentLabels?'-55 -20 290 230':'0 0 180 180')+'" role="img" aria-label="'+esc(o.label||'비중 원형그래프')+'">'+s+'</svg><div class="lg">'+lg+'</div></div>';
 }
 
 
@@ -851,7 +870,7 @@ function productPie(rows,label){const by={};rows.forEach(x=>inc1(by,x.product||'
 function seedingGroups(rows){
   const unavailable=x=>/섭외\s*불가/.test(x.recruit||'');
   const groups=[
-    ['섭외완료',rows.filter(x=>x.confirmed&&!unavailable(x)),true,''],
+    ['섭외완료',rows.filter(x=>x.confirmed&&!unavailable(x)),false,''],
     ['진행중',rows.filter(x=>!x.confirmed&&!unavailable(x)),false,''],
     ['섭외불가',rows.filter(unavailable),false,' seed-unavailable']
   ];
@@ -890,12 +909,12 @@ function periodClaims(){
 const MODALS={
   out(){const c=CTX.c,monthly=M.outView==='monthly';
     const toggle='<div class="out-toolbar"><button type="button" class="pill click" data-out-view="'+(monthly?'share':'monthly')+'">'+(monthly?'출고 비중 보기':'월별 출고 건수 보기')+'</button></div>';
-    return{t:monthly?'출고 추이':'출고 비중',s:monthly?rangeLab():CTX.pl,h:toggle+(monthly?sec('월별 출고 건수','누적 '+fmt(months().reduce((t,x)=>t+(x.m.out||0),0))+'건',bars(mser('out'),{label:'월별 출고 건수'})):sec('해당 기간 출고 비중','총 '+fmt(c.out)+'건',pie([['자사몰',c.own],['쿠팡',c.cp],['교환',c.exch],['기타',c.other]],{segmentLabels:true,label:CTX.pl+' 출고 항목별 비중'})))}},
+    return{t:monthly?'출고 추이':'출고 비중',s:monthly?rangeLab():CTX.pl,h:toggle+(monthly?sec('월별 출고 건수','누적 '+fmt(months().reduce((t,x)=>t+(x.m.out||0),0))+'건',bars(mser('out'),{label:'월별 출고 건수'})):sec('해당 기간 출고 비중','총 '+fmt(c.out)+'건',pie([['자사몰',c.own],['쿠팡',c.cp],['교환',c.exch],['기타',c.other]],{large:true,segmentLabels:true,label:CTX.pl+' 출고 항목별 비중'})))}},
 
   inc(){const opts=[['inc','총사고'],['miss','누락'],['wrong','오배송'],['dmg','분실/파손']],tab=opts.some(x=>x[0]===M.tab)?M.tab:'inc',name=opts.find(x=>x[0]===tab)[1];
     return{t:'배송 사고 추이',s:rangeLab(),h:trendControls(opts,tab)+trendChart(name,x=>x.m[tab]||0,'var(--bad)')}},
   re(){return periodClaims()},
-  voice(){const c=CTX.c;return{t:'고객 문의 · 상담',s:CTX.pl,h:sec('해당 기간 문의·상담 비중','총 '+fmt(c.voice)+'건',pie([['게시판 문의',c.inq],['채팅 상담',c.chat],['전화 상담',c.phone]],{segmentLabels:true,label:CTX.pl+' 문의 상담 비중'}))}},
+  voice(){const c=CTX.c;return{t:'고객 문의 · 상담',s:CTX.pl,h:sec('해당 기간 문의·상담 비중','총 '+fmt(c.voice)+'건',pie([['게시판 문의',c.inq],['채팅 상담',c.chat],['전화 상담',c.phone]],{large:true,segmentLabels:true,label:CTX.pl+' 문의 상담 비중'}))}},
   review(){const rv=CTX.c.rv,key=x=>x.product||'제품 미기재',by={};rv.forEach(x=>inc1(by,key(x)));const ents=topN(by,999);
     if(!ents.length)return{t:'리뷰 상세',s:CTX.pl,h:EMPTY('이 기간에 등록된 리뷰가 없습니다.')};
     const sel=by[M.arg]?M.arg:ents[0][0],list=rv.filter(x=>key(x)===sel),avg=list.reduce((t,x)=>t+x.star,0)/list.length;
