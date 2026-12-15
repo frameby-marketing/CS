@@ -27,7 +27,7 @@ h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
 .date-range label{display:grid;gap:4px;color:var(--sub);font-size:12px}
 .date-range input{box-sizing:border-box;width:100%;min-width:0;min-height:40px;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px;color-scheme:dark}
 [data-theme="light"] .date-range input{color-scheme:light}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.controls{display:flex;justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .pnav{display:flex;align-items:center;gap:8px}
 .pnav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;cursor:pointer}
 .pnav button:disabled{opacity:.3;cursor:default}
@@ -199,7 +199,7 @@ h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
 .skel{height:110px;border-radius:14px;background:linear-gradient(90deg,var(--card),var(--track),var(--card));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.row.three{grid-template-columns:1fr 1fr}}
-@media(max-width:780px){.row.three,.row.wide,.row.two{grid-template-columns:1fr}.pies{grid-template-columns:1fr}.post{grid-template-columns:1fr auto;row-gap:4px}.post>span:empty{display:none}.mdl{padding:10px}.mdl-h{padding:14px 16px 12px}.mdl-h h3{font-size:17px}.mdl-b{padding:14px 16px 18px}.pie{gap:14px}.pie svg{width:180px;height:180px;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{justify-content:center}.k-v{font-size:22px}.funnel{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){.row.three,.row.wide,.row.two{grid-template-columns:1fr}.pies{grid-template-columns:1fr}.post{grid-template-columns:1fr auto;row-gap:4px}.post>span:empty{display:none}.mdl{padding:10px}.mdl-h{padding:14px 16px 12px}.mdl-h h3{font-size:17px}.mdl-b{padding:14px 16px 18px}.pie{gap:14px}.pie svg{width:180px;height:180px;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k-v{font-size:22px}.funnel{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:420px){.wrap{padding:18px 14px 40px}.plabel{min-width:150px}}
 
 .social-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.social-head button{cursor:pointer}.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.social-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}.social-user{display:flex;align-items:center;gap:9px;padding:12px;font-size:12px}.social-avatar{display:grid;place-items:center;background:linear-gradient(135deg,#8251d9,#ed6c76,#f4bc69);color:white;border-radius:50%;width:30px;height:30px;font-size:10px;font-weight:800}.social-cover{aspect-ratio:1/1;background:var(--bg);display:flex;position:relative;align-items:center;justify-content:center;overflow:hidden}.social-cover [hidden]{display:none!important}.social-cover img,.social-cover video{width:100%;height:100%;object-fit:contain}.social-placeholder{text-align:center;padding:24px;color:var(--sub);line-height:1.8}.social-placeholder strong{display:block;font-size:22px;color:var(--text);margin-bottom:8px}.social-body{padding:14px}.social-body p{white-space:pre-wrap;line-height:1.7;font-size:12px;overflow-wrap:anywhere}.social-body summary{cursor:pointer;font-size:12px;color:var(--sub)}.social-status{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--bg);font-size:11px;color:var(--sub)}.social-status.future{color:var(--teal)}.social-media-nav{display:flex;align-items:center;gap:6px;justify-content:center;padding:6px}.social-media-nav button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:5px 9px}.social-next{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.social-next span{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:12px}.social-period{font-weight:700}.social-note{font-size:12px;line-height:1.7;color:var(--sub)}@media(max-width:900px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.social-grid{grid-template-columns:1fr}.social-cover{width:100%}}
@@ -443,13 +443,13 @@ body.presentation-mode .mdl-b { flex: 1; }
 <header class="top"><div><h1>CX 통합</h1><div class="sub">고객 반응 · 배송 품질 · SNS 씨딩</div></div>
 <div class="actions"><button type="button" class="btn" id="presentationBtn" disabled>발표모드</button><span class="status" id="status" role="status"><i></i><span id="statusText">불러오는 중</span></span><button type="button" class="btn" id="refreshBtn">↻ 새로고침</button><div class="seg theme" role="group" aria-label="화면 모드"><button type="button" id="themeLightBtn" aria-pressed="false">라이트</button><button type="button" id="themeDarkBtn" aria-pressed="false">다크</button></div></div></header>
 <div class="controls">
+<div class="seg" id="modeSeg" role="group" aria-label="집계 기간"><button type="button" data-mode="week">주간</button><button type="button" data-mode="month">월간</button><button type="button" data-mode="year">연간 누적</button></div>
 <div class="pnav"><button type="button" id="prevBtn" aria-label="이전 기간">‹</button><div class="plabel"><b id="pLabel">—</b><small id="pSub"></small></div><button type="button" id="nextBtn" aria-label="다음 기간">›</button></div>
 <form class="date-range" id="dateRange" aria-label="직접 집계 기간 선택">
 <label>시작일<input type="date" id="rangeStart" required></label>
 <label>종료일<input type="date" id="rangeEnd" required></label>
 <button type="submit" class="btn" id="rangeApply" disabled>기간 적용</button>
 </form>
-<div class="seg" id="modeSeg" role="group" aria-label="집계 기간"><button type="button" data-mode="week">주간</button><button type="button" data-mode="month">월간</button><button type="button" data-mode="year">연간 누적</button></div>
 </div>
 <div class="banner" id="banner"></div>
 <div id="app"><div class="kpis"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
@@ -851,29 +851,22 @@ function socialBody(x){
   const status=!hasSocialContent(x)?'미정':x.d>TODAY?'게시 예정':x.d===TODAY?'오늘 게시 예정':'게시 완료';
   return '<div class="social-body"><span class="social-status '+(x.d>=TODAY?'future':'')+'">'+status+'</span><h3>'+esc(x.sub||x.cat||'게시 내용 미정')+'</h3>'+(x.cat?'<small>'+esc(x.cat)+'</small>':'')+(x.text?'<p>'+esc(x.text)+'</p>':'<p class="social-note">내용이 아직 등록되지 않았습니다.</p>')+'</div>';
 }
-function socialCard(x){
-  return '<article class="social-card" data-social-view>'+socialUser(x)+socialMedia(x)+socialBody(x)+'</article>';
-}
 function socialTile(x){
   return '<article class="social-tile">'+socialCover(x)+'<button type="button" class="social-tile-open" data-open="socialPost" data-arg="'+esc(x.id)+'" aria-haspopup="dialog" aria-label="'+esc(mdw(x.d)+' '+(x.sub||x.cat||'게시물')+' 상세보기')+'"><time datetime="'+x.d+'">'+md(x.d)+'</time>'+(x.media.length>1?'<span class="media-count" aria-hidden="true">'+x.media.length+'장</span>':'')+'</button></article>';
 }
-function socialFeed(rows){
-  if(socialMode==='week')return '<div class="social-grid">'+rows.map(socialCard).join('')+'</div>';
-  const posts=rows.filter(hasSocialContent).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-  return posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>':'<p class="empty">선택한 달에 등록된 게시물이 없습니다.</p>';
-}
-function socialHistory(range){
-  // For a past week or month, show the latest images available at its end.
-  const cutoff=minS(range.end,addDays(TODAY,-1));
-  const posts=D.social.filter(x=>x.d<=cutoff&&x.media.length)
-    .sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)
-    .slice(0,9);
-  return '<h3 style="margin-top:24px">지난 게시 이미지</h3>'+
-    (posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>'
-      :'<p class="empty">해당 기간까지 등록된 과거 이미지가 없습니다.</p>');
+function socialFeed(rows,range){
+  const newestFirst=(a,b)=>b.d.localeCompare(a.d)||b.id-a.id;
+  const posts=rows.filter(x=>x.media.length).sort(newestFirst).slice(0,9);
+  if(posts.length<9){
+    const earlier=D.social.filter(x=>x.d<range.start&&x.d<TODAY&&x.media.length)
+      .sort(newestFirst).slice(0,9-posts.length);
+    posts.push(...earlier);
+  }
+  return posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>'
+    :'<p class="empty">표시할 게시 이미지가 없습니다.</p>';
 }
 function socialSection(){if(D.socialAvailable===false)return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2></div><div class="panel"><p class="social-note">SNS 관리 시트를 불러오지 못했습니다. 게시 일정 미정 여부를 확인할 수 없습니다. 시트 연결과 공유 설정을 확인해 주세요.</p></div>';const r=socialRange(),rows=socialSlots(r),next=socialSlots({start:addDays(TODAY,1),end:addDays(TODAY,14)}).slice(0,3),recorded=rows.filter(x=>x.cat||x.sub||x.text||x.media.length).length;
-return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'" aria-pressed="'+(socialMode==='week')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'" aria-pressed="'+(socialMode==='month')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+socialFeed(rows)+socialHistory(r)+'<h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
+return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'" aria-pressed="'+(socialMode==='week')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'" aria-pressed="'+(socialMode==='month')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+socialFeed(rows,r)+'<h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
 }
 
 /* ---------- 팝업 내용 ---------- */
