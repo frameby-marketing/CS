@@ -358,6 +358,11 @@ h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; font-weight: 730; let
 }
 
 /* Monthly feed and post detail */
+.social-loading { display: grid; justify-items: center; gap: 8px; color: var(--sub); }
+.social-loading::before { content: ""; width: 17px; height: 17px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: social-spin .8s linear infinite; }
+@keyframes social-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .social-loading::before { animation: none; } }
+.social-cover img[data-loading] { position: absolute; inset: 0; opacity: 0; }
 .social-grid.monthly { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3px, 1vw, 12px); }
 .social-tile { position: relative; min-width: 0; border-radius: 10px; border: 1px solid var(--line); }
 .social-tile .social-cover { border-radius: inherit; }
@@ -771,19 +776,22 @@ function freshSocialImages(){
  }
  return socialImageRefresh;
 }
+const socialLoadingLabel='<span class="social-loading">이미지 불러오는 중…</span>';
 function socialImageLoaded(img){
+ delete img.dataset.loading;
  img.hidden=false;const note=img.nextElementSibling;if(note)note.hidden=true;
 }
 function setSocialImage(img,url){
  img.dataset.original=url;img.dataset.retried='';img.hidden=false;
- const note=img.nextElementSibling;if(note)note.hidden=true;
+ img.dataset.loading='';
+ const note=img.nextElementSibling;if(note){note.hidden=false;note.innerHTML=socialLoadingLabel}
  img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.src=url;
 }
 async function socialImageFailed(img){
  const cover=img.closest('[data-social-cover]'),original=img.dataset.original||img.getAttribute('src');
  img.dataset.original=original;
  const note=img.nextElementSibling;
- img.hidden=true;if(note){note.hidden=false;note.textContent='이미지를 다시 불러오는 중입니다…'}
+ img.hidden=true;if(note){note.hidden=false;note.innerHTML=socialLoadingLabel}
  if(!img.dataset.retried&&cover){
   img.dataset.retried='1';
   const index=Number(cover.dataset.index||0),post=(D.social||[]).find(x=>String(x.id)===cover.dataset.socialCover);
@@ -796,11 +804,12 @@ async function socialImageFailed(img){
     post.media[index]=url;
     // 동일 주소에 대한 브라우저의 실패 응답 캐시도 재사용하지 않습니다.
     const retry=new URL(url);if(retry.hostname==='docs.google.com'&&retry.pathname.startsWith('/sheets-images-rt/'))retry.searchParams.set('_cx_retry',Date.now());
-    img.referrerPolicy='no-referrer';img.src=retry.href;return;
+    img.dataset.loading='';img.hidden=false;img.referrerPolicy='no-referrer';img.src=retry.href;return;
    }
   }catch(e){/* 아래 안내와 수동 재시도로 복구할 수 있습니다. */}
  }
  if(!img.isConnected||(img.dataset.original||img.getAttribute('src'))!==original)return;
+ delete img.dataset.loading;img.hidden=true;
  if(note)note.innerHTML='이미지를 불러오지 못했습니다.<br><button type="button" data-social-retry>이미지 다시 불러오기</button>';
 }
 // 이미지 이벤트는 캡처 단계에서 처리하여 같은 함수 범위의 복구 로직을 호출합니다.
@@ -835,7 +844,7 @@ function hasSocialContent(x){return !!(x.cat||x.sub||x.text||x.media.length)}
 function socialCover(x,index=0){
   const has=hasSocialContent(x);
   const media=x.media.length
-    ? '<img loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer" src="'+esc(x.media[index])+'" alt="'+esc(x.sub||'콘텐츠 미리보기')+'"><div class="social-placeholder" hidden></div>'
+    ? '<img loading="lazy" data-loading crossorigin="anonymous" referrerpolicy="no-referrer" src="'+esc(x.media[index])+'" alt="'+esc(x.sub||'콘텐츠 미리보기')+'"><div class="social-placeholder" role="status">'+socialLoadingLabel+'</div>'
     : '<div class="social-placeholder"><strong>'+esc(x.sub||(has?'콘텐츠 준비 중':'미정'))+'</strong>'+(x.imageErrors?'시트 이미지 일부를 읽지 못했습니다.':has?'등록된 이미지가 없습니다.':'화 · 목 · 토 정기 게시 일정')+'</div>';
   return '<div class="social-cover" data-social-cover="'+esc(x.id)+'" data-index="'+index+'">'+media+'</div>';
 }
@@ -863,9 +872,10 @@ function socialFeed(rows,range){
     posts.push(...earlier);
   }
   return posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>'
-    :'<p class="empty">표시할 게시 이미지가 없습니다.</p>';
+    :D.socialImagesPending?'<div class="empty" role="status">'+socialLoadingLabel+'</div>'
+    :D.socialImageError?'':'<p class="empty">표시할 게시 이미지가 없습니다.</p>';
 }
-function socialSection(){if(D.socialAvailable===false)return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2></div><div class="panel"><p class="social-note">SNS 관리 시트를 불러오지 못했습니다. 게시 일정 미정 여부를 확인할 수 없습니다. 시트 연결과 공유 설정을 확인해 주세요.</p></div>';const r=socialRange(),rows=socialSlots(r),next=socialSlots({start:addDays(TODAY,1),end:addDays(TODAY,14)}).slice(0,3),recorded=rows.filter(x=>x.cat||x.sub||x.text||x.media.length).length;
+function socialSection(){if(D.socialAvailable===false&&D.socialImagesPending)return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2></div><div class="panel"><div role="status">'+socialLoadingLabel+'</div></div>';if(D.socialAvailable===false)return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2></div><div class="panel"><p class="social-note">SNS 관리 시트를 불러오지 못했습니다. 게시 일정 미정 여부를 확인할 수 없습니다. 시트 연결과 공유 설정을 확인해 주세요.</p></div>';const r=socialRange(),rows=socialSlots(r),next=socialSlots({start:addDays(TODAY,1),end:addDays(TODAY,14)}).slice(0,3),recorded=rows.filter(x=>x.cat||x.sub||x.text||x.media.length).length;
 return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'" aria-pressed="'+(socialMode==='week')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'" aria-pressed="'+(socialMode==='month')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+socialFeed(rows,r)+'<h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
 }
 
@@ -1155,6 +1165,7 @@ async function load(){
     $('statusText').textContent=(failed.length?'일부 연결 실패':'실시간')+' · '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' 갱신';
   if(failed.length){bn.style.display='block';bn.innerHTML='<b>다음 탭을 불러오지 못했습니다:</b> '+failed.map(k=>esc(LABEL[k])).join(', ')+'<br>시트 공유가 “링크가 있는 모든 사용자 · 뷰어”인지, 탭 이름과 머리글이 바뀌지 않았는지 확인해 주세요.'}else bn.style.display='none';
   }
+  D.socialImagesPending=!!socialRequest;
   showSources();
   render();
   $('rangeApply').disabled=false;
@@ -1162,6 +1173,7 @@ async function load(){
   const snapshot=D;
   if(socialRequest)socialRequest.then(({data})=>{
     if(D!==snapshot)return;
+    D.socialImagesPending=false;
     if(data){
       applySocialApp(data);
       failed=failed.filter(k=>k!=='social');
