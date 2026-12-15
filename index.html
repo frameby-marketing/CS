@@ -22,11 +22,11 @@ h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
 .seg button{border:0;background:transparent;color:var(--sub);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
 .seg.theme button{padding:6px 10px}
-.date-range{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.date-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:8px;margin-left:auto}
+.date-range .btn,#modeSeg button{white-space:nowrap}
 .date-range label{display:grid;gap:4px;color:var(--sub);font-size:12px}
-.date-range input{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px;color-scheme:dark}
+.date-range input{box-sizing:border-box;width:100%;min-width:0;min-height:40px;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px;color-scheme:dark}
 [data-theme="light"] .date-range input{color-scheme:light}
-body.presentation-mode .wrap > .date-range{display:none}
 .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .pnav{display:flex;align-items:center;gap:8px}
 .pnav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;cursor:pointer}
@@ -335,7 +335,10 @@ h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; font-weight: 730; let
 @media (max-width: 620px) {
   .wrap { padding-top: 22px; }
   .top { margin-bottom: 16px; }
-  .controls { display: grid; padding: 10px; }
+  .controls { display: grid; grid-template-columns: minmax(0,1fr); padding: 10px; }
+  .date-range { width: 100%; margin-left: 0; }
+  .date-range input { padding-inline: 4px; }
+  .date-range .btn { padding-inline: 8px; }
   #modeSeg button { flex: 1; padding-inline: 8px; }
   .pnav { justify-content: space-between; }
   .plabel { min-width: 0; flex: 1; }
@@ -439,13 +442,15 @@ body.presentation-mode .mdl-b { flex: 1; }
 </style></head><body><div class="wrap">
 <header class="top"><div><h1>CX 통합</h1><div class="sub">고객 반응 · 배송 품질 · SNS 씨딩</div></div>
 <div class="actions"><button type="button" class="btn" id="presentationBtn" disabled>발표모드</button><span class="status" id="status" role="status"><i></i><span id="statusText">불러오는 중</span></span><button type="button" class="btn" id="refreshBtn">↻ 새로고침</button><div class="seg theme" role="group" aria-label="화면 모드"><button type="button" id="themeLightBtn" aria-pressed="false">라이트</button><button type="button" id="themeDarkBtn" aria-pressed="false">다크</button></div></div></header>
-<div class="controls"><div class="seg" id="modeSeg" role="group" aria-label="집계 기간"><button type="button" data-mode="week">주간</button><button type="button" data-mode="month">월간</button><button type="button" data-mode="year">연간 누적</button></div>
-<div class="pnav"><button type="button" id="prevBtn" aria-label="이전 기간">‹</button><div class="plabel"><b id="pLabel">—</b><small id="pSub"></small></div><button type="button" id="nextBtn" aria-label="다음 기간">›</button></div></div>
+<div class="controls">
+<div class="pnav"><button type="button" id="prevBtn" aria-label="이전 기간">‹</button><div class="plabel"><b id="pLabel">—</b><small id="pSub"></small></div><button type="button" id="nextBtn" aria-label="다음 기간">›</button></div>
 <form class="date-range" id="dateRange" aria-label="직접 집계 기간 선택">
 <label>시작일<input type="date" id="rangeStart" required></label>
 <label>종료일<input type="date" id="rangeEnd" required></label>
 <button type="submit" class="btn" id="rangeApply" disabled>기간 적용</button>
 </form>
+<div class="seg" id="modeSeg" role="group" aria-label="집계 기간"><button type="button" data-mode="week">주간</button><button type="button" data-mode="month">월간</button><button type="button" data-mode="year">연간 누적</button></div>
+</div>
 <div class="banner" id="banner"></div>
 <div id="app"><div class="kpis"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 <div id="presentationToolbar" role="group" aria-label="발표 모드 조작">
@@ -857,8 +862,18 @@ function socialFeed(rows){
   const posts=rows.filter(hasSocialContent).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
   return posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>':'<p class="empty">선택한 달에 등록된 게시물이 없습니다.</p>';
 }
+function socialHistory(range){
+  // For a past week or month, show the latest images available at its end.
+  const cutoff=minS(range.end,addDays(TODAY,-1));
+  const posts=D.social.filter(x=>x.d<=cutoff&&x.media.length)
+    .sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)
+    .slice(0,9);
+  return '<h3 style="margin-top:24px">지난 게시 이미지</h3>'+
+    (posts.length?'<div class="social-grid monthly">'+posts.map(socialTile).join('')+'</div>'
+      :'<p class="empty">해당 기간까지 등록된 과거 이미지가 없습니다.</p>');
+}
 function socialSection(){if(D.socialAvailable===false)return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2></div><div class="panel"><p class="social-note">SNS 관리 시트를 불러오지 못했습니다. 게시 일정 미정 여부를 확인할 수 없습니다. 시트 연결과 공유 설정을 확인해 주세요.</p></div>';const r=socialRange(),rows=socialSlots(r),next=socialSlots({start:addDays(TODAY,1),end:addDays(TODAY,14)}).slice(0,3),recorded=rows.filter(x=>x.cat||x.sub||x.text||x.media.length).length;
-return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'" aria-pressed="'+(socialMode==='week')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'" aria-pressed="'+(socialMode==='month')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+socialFeed(rows)+'<h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
+return '<div class="sec"><h2>공식 인스타그램 게시 일정</h2><span>화 · 목 · 토 정기 게시</span></div><div class="panel"><div class="social-head"><div class="seg"><button type="button" data-social-mode="week" class="'+(socialMode==='week'?'active':'')+'" aria-pressed="'+(socialMode==='week')+'">주간</button><button type="button" data-social-mode="month" class="'+(socialMode==='month'?'active':'')+'" aria-pressed="'+(socialMode==='month')+'">월간</button></div><div class="social-period">'+md(r.start<SOCIAL_FIRST?SOCIAL_FIRST:r.start)+' – '+md(r.end)+' · '+r.start.slice(0,4)+'</div><div class="seg"><button type="button" data-social-step="-1" '+(r.start<=SOCIAL_FIRST?'disabled':'')+'>‹ 이전</button><button type="button" data-social-today>이번 '+(socialMode==='week'?'주':'달')+'</button><button type="button" data-social-step="1">다음 ›</button></div></div><p class="social-note">등록 '+recorded+'건 · 미정 '+(rows.length-recorded)+'건 · SNS 관리 시트 기준</p>'+(D.socialImageError?'<p class="social-note" role="status">'+esc(D.socialImageError)+'</p>':'')+socialFeed(rows)+socialHistory(r)+'<h3 style="margin-top:24px">다가오는 게시 일정</h3><div class="social-next">'+next.map(x=>'<span><b>'+mdw(x.d)+'</b> · '+esc(x.sub||x.cat||'미정')+'</span>').join('')+'</div><p class="social-note">지난 날짜는 게시 완료로 간주합니다. E~N열의 셀 안 이미지를 최대 10장까지 자동으로 불러옵니다. 이미지와 일정은 10분마다 갱신합니다.</p></div>';
 }
 
 /* ---------- 팝업 내용 ---------- */
